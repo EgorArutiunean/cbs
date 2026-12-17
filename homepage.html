@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CBS — Торговый оператор</title>
+  <style>
+    :root{--ink:#182c2c;--muted:#516563;--paper:#f7f5ef;--white:#fffefa;--line:#cbd4cb;--green:#146c56;--light:#dce9dc;--orange:#b84e26}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}
+    button,input,textarea{font:inherit}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+    .wrap{width:min(1320px,calc(100% - 96px));margin:auto}
+    .header{border-bottom:1px solid var(--line)}
+    .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-size:28px;font-weight:850;letter-spacing:-.07em}
+    .logo{width:38px;height:38px;display:grid;place-items:center;background:var(--green);color:white;border-radius:8px;letter-spacing:0}
+    .navlinks{display:flex;gap:30px;align-items:center}
+    .navlinks a,.textlink{text-decoration:none;font-size:14px;font-weight:650}
+    .navlinks a:hover,.textlink:hover{text-decoration:underline}
+    .button{display:inline-flex;justify-content:center;align-items:center;gap:18px;background:var(--green);color:white;border:1px solid var(--green);border-radius:8px;padding:13px 20px;text-decoration:none;font-weight:700;line-height:1.3}
+    .button:hover{background:#0f5545}
+    .hero{padding:65px 0 55px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .eyebrow{font:700 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(42px,5.3vw,84px);line-height:1.02;letter-spacing:-.065em;font-weight:720;margin:18px 0 24px;max-width:720px}
+    .lead{font-size:clamp(17px,1.6vw,22px);color:var(--muted);max-width:590px;line-height:1.5}
+    .hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:30px}
+    .hero-actions .button{padding:16px 22px}
+    .hero-actions .button,.journey .button{background:var(--green);color:white;border:1px solid var(--green)}
+    .hero-actions .button:hover,.journey .button:hover{background:#0f5545}
+    .hero-actions .button{min-height:56px;flex:1 1 220px}
+    .hero-actions#directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch;gap:12px}
+    .journey{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+    .journey .button{margin-top:auto}
+    .demo-note{font-size:13px;color:var(--muted);margin-top:10px}
+    .button.secondary{background:transparent;color:var(--green)}
+    .button.secondary:hover{background:var(--light)}
+    .journeys{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+    .journey{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--white)}
+    .journey p{color:var(--muted)}
+    dialog{width:min(520px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;background:var(--white);color:var(--ink);padding:24px}
+    dialog::backdrop{background:#182c2c88}
+    dialog label{display:block;font-weight:650;margin:12px 0}
+    dialog input,dialog textarea{display:block;width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:white;color:var(--ink)}
+    dialog textarea{min-height:80px}
+    dialog .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .textlink{color:var(--green)}
+    .drawing{margin:0;overflow:hidden;background:#dfe9dd;border:1px solid #b9cbb9;border-radius:16px;position:relative}
+    .drawing svg{display:block;width:100%;height:auto}
+    .drawing figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid #b9cbb9;color:#405e51;font:600 11px/1.5 ui-monospace,Consolas,monospace}
+    section.content{padding:65px 0}
+    h2{font-size:clamp(30px,3.5vw,52px);line-height:1.12;letter-spacing:-.055em;font-weight:700;margin:8px 0 20px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .step{border-top:2px solid var(--green);padding:19px 12px 0 0}
+    .step .number{font:600 13px ui-monospace,Consolas,monospace;color:var(--green);margin-bottom:12px}
+    h3{font-size:22px;letter-spacing:-.035em;line-height:1.25;margin-bottom:8px}
+    .step p,.faq p,.example p{color:var(--muted)}
+    .example{background:var(--white);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:30px;margin-top:42px;align-items:center}
+    .quote{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--paper)}
+    .quote dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+    .quote dl div{border-top:1px solid var(--line);padding-top:8px}
+    dt{font-size:12px;color:var(--muted)}
+    dd{font-weight:750;margin:0}
+    .faq{max-width:850px}
+    details{border-top:1px solid var(--line);padding:15px 0}
+    details:last-child{border-bottom:1px solid var(--line)}
+    summary{cursor:pointer;font-weight:700;font-size:18px}
+    details p{padding:9px 0 2px}
+    footer{background:var(--ink);color:white;padding:28px 0}
+    footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    footer a{color:#d9e9df}
+    @media(max-width:850px){
+      .wrap{width:calc(100% - 40px)}
+      .hero{gap:24px;padding:36px 0}
+      .navlinks{gap:14px}
+      .navlinks a{font-size:13px}
+      .hero,.example{grid-template-columns:1fr}
+      .drawing{max-width:650px}
+      .steps,.journeys{grid-template-columns:1fr}
+      section.content{padding:36px 0}
+    }
+    @media(max-width:560px){
+      .nav{min-height:66px;gap:8px}
+      .navlinks{display:none}
+      .nav .button{font-size:13px;padding:10px 12px}
+      h1{font-size:44px}
+      .example{padding:18px}
+      .drawing figcaption{flex-wrap:wrap}
+      .hero-actions#directions{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="CBS, главная">
+        <span class="logo" aria-hidden="true">C</span>CBS
+      </a>
+      <nav class="navlinks" aria-label="Основная навигация">
+        <a href="#process">Как работаем</a>
+        <a href="#example">Пример предложения</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="button" href="#directions">Выбрать направление <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="top">
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">China Buy and Sell · B2B</div>
+          <h1>Закупки в Китае. Экспорт в Китай.</h1>
+          <p class="lead">CBS выступает вашим торговым контрагентом. Мы готовим предложение на закупку в Китае и приобретаем партии у производителей под подтверждённый спрос.</p>
+          <div class="hero-actions" id="directions">
+            <a class="button" href="index.html">Запросить закупку →</a>
+            <button class="button" id="openOffer" type="button">Предложить продукцию →</button>
+          </div>
+          <p class="demo-note">Интерактивный макет · действия открывают демо</p>
+          <div class="hero-actions"><a class="textlink" href="#process">Как это работает ↓</a></div>
+        </div>
+        <figure class="drawing">
+          <svg viewBox="0 0 600 440" role="img" aria-labelledby="drawing-title drawing-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="drawing-title">Два направления торговли через CBS</title>
+            <desc id="drawing-desc">Поставки из Китая покупателям и экспорт продукции из России и СНГ в Китай проходят через CBS.</desc>
+            <defs>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M20 0H0V20" fill="none" stroke="#b9cdb9" stroke-width=".7"/>
+              </pattern>
+              <marker id="tradeArrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+                <path d="M1 1 7 4 1 7" fill="none" stroke="#315844" stroke-width="1.5"/>
+              </marker>
+            </defs>
+            <rect width="600" height="440" fill="url(#grid)"/>
+            <g fill="#47705c" font-family="Consolas,monospace" font-size="11" letter-spacing="1">
+              <text x="24" y="30">CBS / TRADE ROUTES</text>
+              <text x="576" y="30" text-anchor="end">FIG. 01</text>
+            </g>
+            <g fill="none" stroke="#789880" stroke-width="1">
+              <circle cx="300" cy="218" r="66" stroke-dasharray="3 5"/>
+              <path d="M111 164 Q300 26 489 164" stroke="#315844" stroke-width="2" marker-end="url(#tradeArrow)"/>
+              <path d="M489 272 Q300 410 111 272" stroke="#315844" stroke-width="2" marker-end="url(#tradeArrow)"/>
+            </g>
+            <g fill="#315844" font-family="system-ui,sans-serif" font-size="15" font-weight="650" text-anchor="middle">
+              <text x="300" y="89">Закупки в Китае</text>
+              <text x="300" y="365">Экспорт в Китай</text>
+            </g>
+            <g stroke="#315844" stroke-width="2" stroke-linejoin="round">
+              <g transform="translate(46 174)">
+                <path d="M0 26 56 0 112 26 56 53Z" fill="#edf4e8"/>
+                <path d="M0 26 56 53 56 105 0 78Z" fill="#b5cbb8"/>
+                <path d="M56 53 112 26 112 78 56 105Z" fill="#dce9dc"/>
+                <path d="M68 60 100 44 100 74 68 90Z" fill="none" stroke-width="1.3"/>
+                <path d="M68 70 100 54 M68 80 100 64" fill="none" stroke-width="1"/>
+              </g>
+              <g transform="translate(442 174)">
+                <path d="M0 26 56 0 112 26 56 53Z" fill="#edf4e8"/>
+                <path d="M0 26 56 53 56 105 0 78Z" fill="#b5cbb8"/>
+                <path d="M56 53 112 26 112 78 56 105Z" fill="#dce9dc"/>
+                <path d="M68 60 100 44 100 74 68 90Z" fill="none" stroke-width="1.3"/>
+                <path d="M68 70 100 54 M68 80 100 64" fill="none" stroke-width="1"/>
+              </g>
+              <circle cx="300" cy="218" r="54" fill="#146c56"/>
+            </g>
+            <text x="300" y="227" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="750" fill="#fffefa">CBS</text>
+            <g fill="#315844" font-family="system-ui,sans-serif" font-size="15" font-weight="650" text-anchor="middle">
+              <text x="102" y="306">Китай</text>
+              <text x="498" y="306">Россия и СНГ</text>
+            </g>
+            <path d="M64 403h38m-19-19v38" stroke="#47705c" stroke-width="1"/>
+          </svg>
+          <figcaption><span>Торговые направления CBS</span><span>Схема поставок</span></figcaption>
+        </figure>
+      </div>
+      <div class="journeys" aria-label="Направления торговли">
+        <article class="journey"><h3>Купить в Китае</h3><p>Оборудование, комплектующие и производство по вашему ТЗ.</p><a class="button" href="index.html">Открыть демо запроса →</a></article>
+        <article class="journey"><h3>Продать в Китай</h3><p>Продукты питания, морепродукты, древесина и сырьё из России и СНГ по подтверждённому спросу.</p><button class="button" id="openOfferCard" type="button">Открыть демо предложения →</button></article>
+      </div>
+      <section class="content" id="process">
+        <div class="eyebrow">Два направления</div>
+        <h2>Как работаем</h2>
+        <h3>Закупка в Китае</h3>
+        <div class="steps">
+          <article class="step"><div class="number">01 / Покупатель</div><h3>Передаёт ТЗ</h3><p>Указывает товар, количество, требования, место поставки и желаемый срок. Прикладывает чертёж при необходимости.</p></article>
+          <article class="step"><div class="number">02 / CBS и поставщик</div><h3>Сравнивают и подтверждают</h3><p>Менеджер CBS сравнивает условия поставщиков. Выбранный поставщик подтверждает срок отгрузки.</p></article>
+          <article class="step"><div class="number">03 / CBS</div><h3>Готовит предложение</h3><p>Покупатель получает цену CBS, подтверждённый срок и условия для рассмотрения.</p></article>
+        </div>
+        <div class="example" id="example">
+          <div>
+            <div class="eyebrow">Пример</div>
+            <h2>Предложение для покупателя</h2>
+            <p>Демонстрационный расчёт для партии стальных корпусов. Цена и сроки приведены для примера.</p>
+          </div>
+          <div class="quote">
+            <div class="eyebrow">CBS · Коммерческое предложение</div>
+            <h3>Стальные корпуса</h3>
+            <dl>
+              <div><dt>Количество</dt><dd>500 шт.</dd></div>
+              <div><dt>Цена за единицу</dt><dd>21,71 USD</dd></div>
+              <div><dt>Стоимость партии</dt><dd>10 855 USD</dd></div>
+              <div><dt>До отгрузки</dt><dd>28 дней</dd></div>
+            </dl>
+          </div>
+        </div>
+        <h3 style="margin-top:42px">Продажа в Китай</h3>
+        <div class="steps">
+          <article class="step"><div class="number">01 / Производитель</div><h3>Передаёт сведения</h3><p>Указывает продукцию, доступный объём и характеристики, прикладывает необходимые документы.</p></article>
+          <article class="step"><div class="number">02 / CBS</div><h3>Проверяет спрос</h3><p>Команда сопоставляет партию с подтверждённым спросом в Китае и уточняет условия.</p></article>
+          <article class="step"><div class="number">03 / CBS и производитель</div><h3>Согласуют поставку</h3><p>При подтверждённом спросе CBS согласует условия и выкупает партию у производителя.</p></article>
+        </div>
+      </section>
+      <section class="content faq" id="faq">
+        <div class="eyebrow">FAQ</div>
+        <h2>Частые вопросы</h2>
+        <details><summary>Какие данные нужны для запроса?</summary><p>Название товара, количество, технические требования, место поставки и желаемый срок. Можно приложить файл ТЗ или чертёж.</p></details>
+        <details><summary>Кто увидит моё ТЗ?</summary><p>Команда CBS получает ТЗ для подбора предложений. Поставщику передают данные по его партии без контактных данных покупателя.</p></details>
+        <details><summary>Когда я узнаю срок отгрузки?</summary><p>Поставщик подтверждает срок после выбора предложения. Менеджер включает его в коммерческое предложение CBS.</p></details>
+        <details><summary>Что видит производитель при продаже в Китай?</summary><p>Производитель передаёт CBS сведения о своей партии и обсуждает с CBS условия возможного выкупа. Сделка зависит от подтверждённого спроса.</p></details>
+        <details><summary>Какие данные видит покупатель?</summary><p>Покупатель получает цену CBS, подтверждённый срок и условия предложения. Закупочные цены и внутреннее сравнение доступны менеджеру CBS.</p></details>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>CBS · China Buy and Sell</strong><a href="index.html">Открыть прототип закупки →</a></div></footer>
+  <dialog id="offerDialog" aria-labelledby="offerTitle">
+    <h2 id="offerTitle">Предложить продукцию</h2>
+    <p>Демонстрационная форма. Данные остаются в этой вкладке.</p>
+    <form id="offerForm">
+      <label>Продукция<input name="product" required></label>
+      <label>Страна производства<input name="country" required></label>
+      <label>Доступный объём и единицы измерения<input name="volume" required></label>
+      <label>Характеристики и документы<textarea name="details" required></textarea></label>
+      <div class="actions"><button class="button" type="submit">Показать сводку</button><button class="button secondary" id="closeOffer" type="button">Закрыть</button></div>
+    </form>
+    <div id="offerPreview" hidden><h3 id="previewHeading" tabindex="-1">Сводка предложения</h3><p id="previewText" style="white-space:pre-wrap"></p><div class="actions"><button class="button secondary" id="editOffer" type="button">Изменить</button><button class="button secondary" id="finishOffer" type="button">Закрыть</button></div></div>
+  </dialog>
+  <script>
+    const offerDialog = document.getElementById('offerDialog');
+    const offerForm = document.getElementById('offerForm');
+    const offerPreview = document.getElementById('offerPreview');
+    document.getElementById('openOffer').onclick = () => offerDialog.showModal();
+    document.getElementById('openOfferCard').onclick = () => offerDialog.showModal();
+    document.getElementById('closeOffer').onclick = () => offerDialog.close();
+    document.getElementById('finishOffer').onclick = () => offerDialog.close();
+    document.getElementById('editOffer').onclick = () => {
+      offerPreview.hidden = true;
+      offerForm.hidden = false;
+      offerForm.elements.product.focus();
+    };
+    offerForm.onsubmit = event => {
+      event.preventDefault();
+      const data = new FormData(offerForm);
+      document.getElementById('previewText').textContent = [
+        'Продукция · ' + data.get('product'),
+        'Страна · ' + data.get('country'),
+        'Объём · ' + data.get('volume'),
+        'Характеристики · ' + data.get('details')
+      ].join('\n');
+      offerForm.hidden = true;
+      offerPreview.hidden = false;
+      document.getElementById('previewHeading').focus();
+    };
+  </script>
+</body>
+</html>
