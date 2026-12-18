@@ -117,7 +117,7 @@
           <p class="lead">CBS выступает вашим торговым контрагентом. Мы готовим предложение на закупку в Китае и приобретаем партии у производителей под подтверждённый спрос.</p>
           <div class="hero-actions" id="directions">
             <a class="button" href="index.html">Запросить закупку →</a>
-            <button class="button" id="openOffer" type="button">Предложить продукцию →</button>
+            <a class="button" href="supplier.html">Предложить продукцию →</a>
           </div>
           <p class="demo-note">Интерактивный макет · действия открывают демо</p>
           <div class="hero-actions"><a class="textlink" href="#process">Как это работает ↓</a></div>
@@ -177,7 +177,7 @@
       </div>
       <div class="journeys" aria-label="Направления торговли">
         <article class="journey"><h3>Купить в Китае</h3><p>Оборудование, комплектующие и производство по вашему ТЗ.</p><a class="button" href="index.html">Открыть демо запроса →</a></article>
-        <article class="journey"><h3>Продать в Китай</h3><p>Продукты питания, морепродукты, древесина и сырьё из России и СНГ по подтверждённому спросу.</p><button class="button" id="openOfferCard" type="button">Открыть демо предложения →</button></article>
+        <article class="journey"><h3>Продать в Китай</h3><p>Продукты питания, морепродукты, древесина и сырьё из России и СНГ по подтверждённому спросу.</p><a class="button" href="supplier.html">Открыть демо предложения →</a></article>
       </div>
       <section class="content" id="process">
         <div class="eyebrow">Два направления</div>
@@ -224,44 +224,5 @@
     </div>
   </main>
   <footer><div class="wrap"><strong>CBS · China Buy and Sell</strong><a href="index.html">Открыть прототип закупки →</a></div></footer>
-  <dialog id="offerDialog" aria-labelledby="offerTitle">
-    <h2 id="offerTitle">Предложить продукцию</h2>
-    <p>Демонстрационная форма. Данные остаются в этой вкладке.</p>
-    <form id="offerForm">
-      <label>Продукция<input name="product" required></label>
-      <label>Страна производства<input name="country" required></label>
-      <label>Доступный объём и единицы измерения<input name="volume" required></label>
-      <label>Характеристики и документы<textarea name="details" required></textarea></label>
-      <div class="actions"><button class="button" type="submit">Показать сводку</button><button class="button secondary" id="closeOffer" type="button">Закрыть</button></div>
-    </form>
-    <div id="offerPreview" hidden><h3 id="previewHeading" tabindex="-1">Сводка предложения</h3><p id="previewText" style="white-space:pre-wrap"></p><div class="actions"><button class="button secondary" id="editOffer" type="button">Изменить</button><button class="button secondary" id="finishOffer" type="button">Закрыть</button></div></div>
-  </dialog>
-  <script>
-    const offerDialog = document.getElementById('offerDialog');
-    const offerForm = document.getElementById('offerForm');
-    const offerPreview = document.getElementById('offerPreview');
-    document.getElementById('openOffer').onclick = () => offerDialog.showModal();
-    document.getElementById('openOfferCard').onclick = () => offerDialog.showModal();
-    document.getElementById('closeOffer').onclick = () => offerDialog.close();
-    document.getElementById('finishOffer').onclick = () => offerDialog.close();
-    document.getElementById('editOffer').onclick = () => {
-      offerPreview.hidden = true;
-      offerForm.hidden = false;
-      offerForm.elements.product.focus();
-    };
-    offerForm.onsubmit = event => {
-      event.preventDefault();
-      const data = new FormData(offerForm);
-      document.getElementById('previewText').textContent = [
-        'Продукция · ' + data.get('product'),
-        'Страна · ' + data.get('country'),
-        'Объём · ' + data.get('volume'),
-        'Характеристики · ' + data.get('details')
-      ].join('\n');
-      offerForm.hidden = true;
-      offerPreview.hidden = false;
-      document.getElementById('previewHeading').focus();
-    };
-  </script>
 </body>
 </html>

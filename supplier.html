@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBS — предложение продукции</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f7;color:#172839;font:15px/1.5 system-ui,sans-serif}header{background:#102b39;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:white}button,input,textarea,select{font:inherit}button,a{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #46a6a1;outline-offset:2px}.shell{max-width:1200px;margin:auto;padding:28px 20px}.eyebrow{color:#46716f;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.1em}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em}.muted{color:#596b79}.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}.step,.role,.reset{border:1px solid #cbd6dd;background:white;color:#354959;border-radius:9px;padding:10px;text-align:left}.step b,.step small{display:block}.step.active,.role.selected{background:#176c60;color:white}.step:disabled{opacity:.65;cursor:default}.roles,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}.card{background:white;border:1px solid #d6dfe5;border-radius:14px;overflow:hidden}.head,.body,aside{padding:20px}.head{border-bottom:1px solid #d6dfe5}.field{display:block;font-size:14px;font-weight:650;margin-bottom:14px}.field input,.field textarea,.field select{display:block;width:100%;padding:10px;border:1px solid #cbd7de;border-radius:8px;margin-top:5px;color:inherit;background:white;font-weight:400}.field textarea{min-height:80px}.grid,.details{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.details{gap:10px;margin:12px 0}.metric,.notice{padding:12px;background:#eef4f4;border-radius:8px}.metric small,.metric strong{display:block}.notice{margin-bottom:16px;color:#26594f}.primary{background:#176c60;color:white;border:0;border-radius:9px;padding:11px 17px;font-weight:700}.history{padding-left:18px}.history li{margin-bottom:8px}.footer{font-size:13px;color:#596b79;margin-top:16px}@media(max-width:800px){.layout,.grid{grid-template-columns:1fr}.journey{grid-template-columns:repeat(5,minmax(110px,1fr));overflow:auto}.shell{padding:16px 12px}.details{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><strong>CBS</strong> · China Buy and Sell</div><button class="reset" id="reset">Начать заново</button></header>
+<main class="shell">
+<div class="eyebrow">Интерактивный прототип</div>
+<h1>Предложение продукции</h1>
+<p class="muted"><a href="homepage.html" id="home">Главная CBS</a> · Производитель и торговый оператор</p>
+<nav class="journey" id="journey" aria-label="Этапы продажи"></nav>
+<div class="roles" id="roles"></div>
+<div class="layout"><section class="card" id="screen" aria-live="polite"></section><aside class="card" id="aside"></aside></div>
+<p class="footer">Демонстрационные данные. Роли имитируются в одной вкладке. Файл доступен до перезапуска или закрытия вкладки. Договор и оплата в демо не оформляются.</p>
+</main>
+<script>
+const initial=()=>({stage:0,role:'supplier',history:['Черновик предложения создан'],company:'Производитель «Север»',contact:'sales@example.com',country:'Россия',product:'Гречневая крупа',spec:'Высший сорт, упаковка 25 кг, документы качества.',capacity:40,min:5,price:600,currency:'USD',city:'Новосибирск',terms:'EXW',quantity:8,demand:8,current:600,days:14,attachment:null,url:'',accepted:false});
+let state=initial();
+const stages=[['Предложение','supplier'],['Проверка спроса','manager'],['Подтверждение партии','supplier'],['Условия CBS','manager'],['Решение производителя','supplier']];
+const names={supplier:'Производитель',manager:'Менеджер CBS'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const field=(label,key,type='text',extra='')=>'<label class="field">'+label+'<input name="'+key+'" type="'+type+'" value="'+esc(state[key])+'" required '+extra+'></label>';
+const metric=(k,v)=>'<div class="metric"><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>';
+const notice=t=>'<div class="notice">'+esc(t)+'</div>';
+const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' '+state.currency;
+const head=(title,desc)=>'<div class="head"><div class="eyebrow">'+names[state.role]+'</div><h2>'+title+'</h2><p class="muted">'+desc+'</p></div><div class="body">';
+function advance(msg){state.history.push(msg);state.stage++;state.role=stages[state.stage][1];render()}
+function summary(){return '<h3>'+esc(state.product)+'</h3><div class="details">'+metric('Компания',state.company)+metric('Контакт для CBS',state.contact)+metric('Страна',state.country)+metric('Доступно, т/мес.',state.capacity)+metric('Минимальная партия, т',state.min)+metric('Цена за тонну',money(state.price))+metric('Отгрузка',state.city+' · '+state.terms)+'</div><p>'+esc(state.spec)+'</p>'}
+function go(role,label){return '<button class="primary" data-switch="'+role+'">'+label+' →</button>'}
+function render(){
+document.getElementById('journey').innerHTML=stages.map((s,i)=>'<button class="step '+(i===state.stage?'active':'')+'" '+(i>state.stage?'disabled':'')+' data-step="'+i+'"><small>0'+(i+1)+'</small><b>'+s[0]+'</b><small>'+names[s[1]]+'</small></button>').join('');
+document.getElementById('roles').innerHTML='Вид экрана '+Object.entries(names).map(([k,v])=>'<button class="role '+(state.role===k?'selected':'')+'" data-switch="'+k+'">'+v+'</button>').join('');
+document.getElementById('aside').innerHTML='<div class="eyebrow">История</div><h3>Предложение CBS</h3><ul class="history">'+state.history.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="muted">Контакты производителя доступны CBS. Китайский покупатель получает условия от CBS.</p>';
+let html='';
+if(state.role==='supplier'&&state.stage===0){
+html=head('Новое предложение','Укажите возможности производства для рассмотрения CBS.')+'<form id="offer">'+field('Компания','company')+field('Страна производства','country')+field('Контактный email','contact','email')+field('Продукция','product')+'<label class="field">Характеристики<textarea name="spec" required>'+esc(state.spec)+'</textarea></label><div class="grid">'+field('Мощность, т/мес.','capacity','number','min="0.01" step="any"')+field('Минимальная партия, т','min','number','min="0.01" step="any"')+field('Цена за тонну','price','number','min="0.01" step="any"')+field('Валюта (USD, CNY, RUB)','currency','text','pattern="USD|CNY|RUB"')+field('Город отгрузки','city')+field('Условия поставки','terms')+'</div><label class="field">Прайс или сертификат<input type="file" name="file"></label>'+(state.url?'<p>Прикреплено '+esc(state.filename)+'</p>':'')+notice('CBS получит сведения и проверит соответствие спросу.')+'<button class="primary">Передать предложение CBS →</button></form>';
+}else if(state.role==='manager'&&state.stage===1){
+html=head('Проверка спроса','Сопоставьте предложение с подтверждённой потребностью.')+summary()+notice('Демонстрационный подтверждённый спрос в Китае · '+state.product+' · '+state.demand+' т.')+(state.url?'<p><a download="'+esc(state.filename)+'" href="'+esc(state.url)+'">Скачать документ</a></p>':'')+'<form id="request">'+field('Запросить партию, т','quantity','number','min="'+state.min+'" max="'+state.demand+'" step="any"')+'<button class="primary">Запросить подтверждение →</button></form></div>';
+}else if(state.role==='supplier'&&state.stage===2){
+html=head('Подтверждение партии','CBS запрашивает актуальные условия конкретной партии.')+notice(state.product+' · '+state.quantity+' т')+'<form id="confirm">'+field('Доступная партия, т','quantity','number','min="'+state.min+'" max="'+state.demand+'" step="any"')+field('Актуальная цена за тонну, '+esc(state.currency),'current','number','min="0.01" step="any"')+field('До отгрузки, дней','days','number','min="1"')+'<button class="primary">Подтвердить условия →</button></form></div>';
+}else if(state.role==='manager'&&state.stage===3){
+html=head('Условия закупки CBS','Подготовьте предложение производителя от имени CBS.')+notice(state.product+' · '+state.quantity+' т · '+money(state.current)+' / т · '+state.days+' дн.')+'<form id="terms"><label class="field">Условия выкупа<textarea name="purchaseTerms" required>'+esc(state.purchaseTerms||'Выкуп партии по согласованной спецификации. Порядок оплаты и передачи фиксируется в договоре.')+'</textarea></label><button class="primary">Передать предложение производителю →</button></form></div>';
+}else if(state.role==='supplier'&&state.stage===4){
+html=head(state.accepted?'Условия приняты':'Предложение CBS','Коммерческие условия выкупа партии.')+notice(state.product+' · '+state.quantity+' т')+'<div class="details">'+metric('Цена за тонну',money(state.current))+metric('Стоимость партии',money(state.current*state.quantity))+metric('До отгрузки',state.days+' дней')+metric('Место',state.city+' · '+state.terms)+'</div><p>'+esc(state.purchaseTerms)+'</p>'+(state.accepted?notice('CBS получила согласие производителя. Следующий шаг — договор.'):'<button class="primary" id="accept">Принять условия</button>')+'</div>';
+}else if(state.role==='manager'&&state.stage===0){
+html=head('Ожидается предложение','Производитель ещё не передал сведения CBS.')+go('supplier','Перейти к производителю')+'</div>';
+}else{
+html=head('Состояние предложения','Продолжите текущий этап.')+summary()+notice(stages[state.stage][0])+go(stages[state.stage][1],'Перейти к участнику')+'</div>';
+}
+document.getElementById('screen').innerHTML=html;
+const draft=document.getElementById('offer');
+if(draft){
+  const saveField=event=>{
+    const input=event.target;
+    if(!input.name)return;
+    if(input.name==='file'){
+      const file=input.files[0];
+      if(file){if(state.url)URL.revokeObjectURL(state.url);state.url=URL.createObjectURL(file);state.filename=file.name}
+    }else state[input.name]=input.type==='number'?Number(input.value):input.value;
+  };
+  draft.oninput=event=>{saveField(event);draft.elements.min.setCustomValidity('');draft.elements.capacity.setCustomValidity('');};
+  draft.onchange=saveField;
+}
+document.querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>{state.role=b.dataset.switch;render()});
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{state.role=stages[Number(b.dataset.step)][1];render()});
+for(const [id,msg] of [['offer','Производитель передал предложение'],['request','CBS запросила подтверждение партии'],['confirm','Производитель подтвердил партию'],['terms','CBS направила условия выкупа']]){
+const form=document.getElementById(id);if(!form)continue;
+form.onsubmit=e=>{e.preventDefault();const data=new FormData(form);for(const [key,value] of data){if(key==='file'){if(value.size){if(state.url)URL.revokeObjectURL(state.url);state.url=URL.createObjectURL(value);state.filename=value.name}}else state[key]=form.elements[key].type==='number'?Number(value):value}
+if(id==='offer'&&state.min>state.capacity){form.elements.min.setCustomValidity('Минимальная партия превышает мощность');form.elements.min.reportValidity();form.elements.min.oninput=()=>form.elements.min.setCustomValidity('');return}
+if(id==='offer'){
+  state.demand=Math.min(state.capacity,Math.max(8,state.min));
+  state.quantity=state.demand;
+}
+if(id==='request')state.current=state.price;advance(msg)};
+}
+const accept=document.getElementById('accept');if(accept)accept.onclick=()=>{state.accepted=true;state.history.push('Производитель принял условия CBS');render()};
+}
+document.getElementById('reset').onclick=()=>{if(state.url)URL.revokeObjectURL(state.url);state=initial();render()};
+render();
+</script>
+</body>
+</html>
