@@ -1,0 +1,67 @@
+PASS 9 canonical Markdown files + source directory
+PASS Customer source byte-identical to attachment
+PASS Historical Word original preserved
+PASS Source checksum agents-v0.1.md
+PASS Source checksum conversation-clarifications-2026-12-22.md
+PASS Source checksum customer-platform-2026-12-22.txt
+PASS Source checksum earlier-seo-with-notes.md
+PASS Source checksum historical-specification-v1.0.docx
+PASS Source checksum starter-readme-v0.1.md
+PASS Document link README.md -> README.md
+PASS Document link README.md -> AGENTS.md
+PASS Document link README.md -> docs/source/
+PASS Document link README.md -> docs/project-overview.md
+PASS Document link README.md -> docs/requirements.md
+PASS Document link README.md -> docs/roadmap.md
+PASS Document link README.md -> docs/current-release.md
+PASS Document link README.md -> docs/architecture.md
+PASS Document link README.md -> docs/decisions.md
+PASS Document link README.md -> docs/handoff.md
+PASS Document link README.md -> docs/source/INDEX.md
+PASS Document link docs/requirements.md -> source/customer-platform-2026-12-22.txt
+PASS Document link docs/requirements.md -> decisions.md
+PASS Document link docs/requirements.md -> source/earlier-seo-with-notes.md
+PASS Document link docs/requirements.md -> source/historical-specification-v1.0.docx
+PASS Document link docs/roadmap.md -> current-release.md
+PASS Document link docs/source/INDEX.md -> customer-platform-2026-12-22.txt
+PASS Document link docs/source/INDEX.md -> conversation-clarifications-2026-12-22.md
+PASS Document link docs/source/INDEX.md -> earlier-seo-with-notes.md
+PASS Document link docs/source/INDEX.md -> historical-specification-v1.0.docx
+PASS Document link docs/source/INDEX.md -> starter-readme-v0.1.md
+PASS Document link docs/source/INDEX.md -> agents-v0.1.md
+PASS 45 unique requirement groups
+PASS All 9 customer sections mapped
+PASS Requirement IDs continuous 001-045
+PASS 13 unique open questions
+PASS Agent instructions supersede obsolete no-accounts rule
+
+Starter regression (not site acceptance):
+python3 -m unittest discover -s tests -v
+for script in infra/app/entrypoint.sh scripts/*.sh; do sh -n "$script" || exit 1; done
+
+test_acceptance_is_not_claimed (test_scaffold.Scaffold.test_acceptance_is_not_claimed) ... ok
+test_app_only_loopback (test_scaffold.Scaffold.test_app_only_loopback) ... ok
+test_db_not_exposed (test_scaffold.Scaffold.test_db_not_exposed) ... ok
+test_decisions_stay_open (test_scaffold.Scaffold.test_decisions_stay_open) ... ok
+test_guard_nonempty_database (test_scaffold.Scaffold.test_guard_nonempty_database) ... ok
+test_health_dependency (test_scaffold.Scaffold.test_health_dependency) ... ok
+test_ignore_secrets (test_scaffold.Scaffold.test_ignore_secrets) ... ok
+test_init_idempotence_and_permissions (test_scaffold.Scaffold.test_init_idempotence_and_permissions) ... ok
+test_init_rejects_symlink (test_scaffold.Scaffold.test_init_rejects_symlink) ... ok
+test_local_only_and_noindex (test_scaffold.Scaffold.test_local_only_and_noindex) ... ok
+test_lock (test_scaffold.Scaffold.test_lock) ... ok
+test_lock_origin (test_scaffold.Scaffold.test_lock_origin) ... ok
+test_mail_guard (test_scaffold.Scaffold.test_mail_guard) ... ok
+test_no_active_deploy (test_scaffold.Scaffold.test_no_active_deploy) ... ok
+test_private_outside_webroot (test_scaffold.Scaffold.test_private_outside_webroot) ... ok
+test_secrets_are_file_backed (test_scaffold.Scaffold.test_secrets_are_file_backed) ... ok
+test_seo_requirements (test_scaffold.Scaffold.test_seo_requirements) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.116s
+
+OK
+
+PASS Existing make check passed
+
+Documentation-only task. No runtime, browser, regional or live deployment checks.

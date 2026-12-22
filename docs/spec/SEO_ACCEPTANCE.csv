@@ -1,0 +1,14 @@
+id,case,method,required_evidence,status
+CBS-SEO-01,Публичные EN RU ZH-CN,GET без cookie и JavaScript по HTTPS,статусы и HTML для каждой страницы,NOT_RUN
+CBS-SEO-01,Прямой китайский URL,проверка Location с разных регионов,цепочка запросов без IP redirect,NOT_RUN
+CBS-SEO-02,Правила robots,разбор robots.txt для всех указанных user agents,файл и таблица разрешений,NOT_RUN
+CBS-SEO-02,Подтвержденные роботы,логи и проверка идентификации по данным поставщика,нет блоков CAPTCHA или 403 для публичных URL,NOT_RUN
+CBS-SEO-02,Поиск отдельно от обучения,ревью robots правил OAI-SearchBot и GPTBot,отдельные настройки и решение о GPTBot,NOT_RUN
+CBS-SEO-03,Canonical и взаимный hreflang,обход HTML и целевых URL,отчёт по всем связям и статусам,NOT_RUN
+CBS-SEO-03,Sitemap только публичных канонических 200,парсер XML и GET каждого URL,отчёт и ссылка на sitemap.xml,NOT_RUN
+CBS-SEO-03,Нет случайных noindex и nosnippet,проверка HTML и HTTP заголовков,отчёт по индексируемому набору,NOT_RUN
+CBS-SEO-03,Публикация и снятие перевода,синтетическая смена статуса и повторный обход,снимки sitemap и hreflang до после,NOT_RUN
+CBS-SEO-04,Материковый Китай страницы и RFQ,реальный региональный тест на разрешённом стенде,регион время статусы и результат синтетической формы,NOT_RUN
+CBS-SEO-05,Google Bing Яндекс Baidu,подтверждение владельца после запуска,статусы кабинетов и отправок,NOT_RUN
+CBS-SEO-05,360 Search Sogou,проверка доступности подачи,статус подачи или документированный блокер,NOT_RUN
+CBS-SEO-06,Конфиденциальность,ревью HTML sitemap и публичных API,отсутствие контактов и названий контрагентов,NOT_RUN

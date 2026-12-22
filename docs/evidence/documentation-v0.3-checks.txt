@@ -1,0 +1,31 @@
+PASS 45 unique requirement groups, contiguous 001-045
+PASS 15 modules, exactly 45/45 unique primary requirement mappings
+PASS 22 R0 child tasks, parent IDs, valid dependencies in topological order, exactly one NEXT
+PASS requirements, decisions, project-overview, architecture unchanged vs v0.2
+PASS all 6 source file checksums unchanged
+PASS canonical document links resolve
+No code changes, deployment or functional site testing. Starter static regression follows.
+python3 -m unittest discover -s tests -v
+test_acceptance_is_not_claimed (test_scaffold.Scaffold.test_acceptance_is_not_claimed) ... ok
+test_app_only_loopback (test_scaffold.Scaffold.test_app_only_loopback) ... ok
+test_db_not_exposed (test_scaffold.Scaffold.test_db_not_exposed) ... ok
+test_decisions_stay_open (test_scaffold.Scaffold.test_decisions_stay_open) ... ok
+test_guard_nonempty_database (test_scaffold.Scaffold.test_guard_nonempty_database) ... ok
+test_health_dependency (test_scaffold.Scaffold.test_health_dependency) ... ok
+test_ignore_secrets (test_scaffold.Scaffold.test_ignore_secrets) ... ok
+test_init_idempotence_and_permissions (test_scaffold.Scaffold.test_init_idempotence_and_permissions) ... ok
+test_init_rejects_symlink (test_scaffold.Scaffold.test_init_rejects_symlink) ... ok
+test_local_only_and_noindex (test_scaffold.Scaffold.test_local_only_and_noindex) ... ok
+test_lock (test_scaffold.Scaffold.test_lock) ... ok
+test_lock_origin (test_scaffold.Scaffold.test_lock_origin) ... ok
+test_mail_guard (test_scaffold.Scaffold.test_mail_guard) ... ok
+test_no_active_deploy (test_scaffold.Scaffold.test_no_active_deploy) ... ok
+test_private_outside_webroot (test_scaffold.Scaffold.test_private_outside_webroot) ... ok
+test_secrets_are_file_backed (test_scaffold.Scaffold.test_secrets_are_file_backed) ... ok
+test_seo_requirements (test_scaffold.Scaffold.test_seo_requirements) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.152s
+
+OK
+for script in infra/app/entrypoint.sh scripts/*.sh; do sh -n "$script" || exit 1; done
