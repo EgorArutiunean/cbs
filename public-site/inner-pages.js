@@ -76,11 +76,16 @@ function field(name,label,type="text",required=true,value=""){return `<label cla
 function textarea(name,label,required=false){return `<label class="form-field">${label}${required?" *":""}<textarea name="${name}" ${required?"required":""} maxlength="2500"></textarea></label>`}
 function showDialog(){lastFocus=document.activeElement;dialog.showModal();document.body.style.overflow="hidden";dialog.querySelector(".close").focus()}
 function openForm(type,category){const L=labels[lang];let extra="";
+ if(!window.CBS_FORM_ID){
+  const note=({en:"Online forms are temporarily unavailable. Please email CBS directly.",ru:"Онлайн-формы временно недоступны. Напишите CBS напрямую.",zh:"在线表单暂不可用。请直接发送电子邮件联系 CBS。"})[lang];
+  content.innerHTML=`<h2>${L.formTitle[type]}</h2><p class="form-note">${note}</p><p style="overflow-wrap:anywhere"><a class="textlink" href="mailto:globalbusinesstradesupply@gmail.com">globalbusinesstradesupply@gmail.com</a></p>`;
+  showDialog();return;
+ }
  if(type==="buyer"||type==="consolidated"){extra=field("product",L.product,"text",true,category||"")+`<div class="form-row">${field("quantity",L.quantity,"number",true,type==="consolidated"?(slider?.value||""):"")}<label class="form-field">${L.unit} *<select name="unit" required>${L.units.map((x,i)=>`<option value="${x}">${x}</option>`).join("")}</select></label></div>`+field("destination",L.destination)+textarea("details",L.details)}
  else if(type==="supplier")extra=field("product",L.product)+textarea("capacity",L.capacity,true);
  else if(type==="partner")extra=textarea("cooperation",L.cooperation,true);
  else extra=textarea("message",L.message,true);
- content.innerHTML=`<h2>${L.formTitle[type]}</h2><p class="form-note">globalbusinesstradesupply@gmail.com</p><form id="previewForm"><div class="form-row">${field("name",L.name)}${field("company",L.company,"text",type!=="general")}</div><div class="form-row">${field("email",L.email,"email")}${field("country",L.country,"text",type!=="general")}</div>${extra}<button class="button full" type="submit">${({en:"Send request",ru:"Отправить заявку",zh:"发送申请"})[lang]}</button><div id="formResult" aria-live="polite"></div></form>`;
+ content.innerHTML=`<h2>${L.formTitle[type]}</h2><p class="form-note"><a href="mailto:globalbusinesstradesupply@gmail.com">globalbusinesstradesupply@gmail.com</a></p><form id="previewForm"><div class="form-row">${field("name",L.name)}${field("company",L.company,"text",type!=="general")}</div><div class="form-row">${field("email",L.email,"email")}${field("country",L.country,"text",type!=="general")}</div>${extra}<button class="button full" type="submit">${({en:"Send request",ru:"Отправить заявку",zh:"发送申请"})[lang]}</button><div id="formResult" aria-live="polite"></div></form>`;
  content.querySelector("form").addEventListener("submit",e=>{e.preventDefault();window.submitCbsForm(e.currentTarget,type,lang,L)});showDialog();
 }
 function openArticle(i){const a=articles[i][lang];content.innerHTML=`<div class="article-content"><p class="article-tag">${a[0]}</p><h2>${a[1]}</h2><p>${a[3]}</p><button class="button" data-form="buyer">${dict[lang].request}</button></div>`;showDialog()}
