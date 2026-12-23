@@ -10,6 +10,7 @@ from urllib.parse import urljoin, urlsplit
 
 LANGUAGES = {"en": "en", "ru": "ru", "zh": "zh-CN"}
 CONTACT_LABELS = {"en": "Email CBS", "ru": "Написать CBS", "zh": "给 CBS 发邮件"}
+HERO_LABELS = {"en": ("Purchase products", "Offer products"), "ru": ("Закупить продукцию", "Предложить продукцию"), "zh": ("采购产品", "供应产品")}
 ORIGIN = "https://cbs-preview.invalid/cbs/"
 
 class Page(HTMLParser):
@@ -47,7 +48,12 @@ def check(site):
         if len(parts) in (1, 2):
             assert path.read_text(encoding="utf-8").count('class="hero-buttons"') == 1, path
             hero = path.read_text(encoding="utf-8").split('class="hero-buttons"', 1)[1].split("</div>", 1)[0]
-            assert hero.count("mailto:") == 1, path
+            links = re.findall(r'<a class="[^"]*" href="([^"]+)">([^<]+)</a>', hero)
+            prefix = "en/" if len(parts) == 1 else ""
+            assert links == [
+                (prefix + "buyers/index.html", HERO_LABELS[locale][0]),
+                (prefix + "suppliers/index.html", HERO_LABELS[locale][1]),
+            ], (path, links)
         email_links = [a["href"] for a in page.attributes("a") if a.get("href","").startswith("mailto:")]
         assert email_links and CONTACT_LABELS[locale] in path.read_text(encoding="utf-8"), path
         all_emails.update(email_links)
